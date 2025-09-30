@@ -2,6 +2,7 @@ import Image from "next/image"
 import { Shield, Users, BarChart3, Percent, Search, PiggyBank, CheckCircle2, FileText, Building2, Zap } from "lucide-react"
 import { WhatsAppButton } from "./components/WhatsAppButton"
 import { Footer } from "./components/Footer"
+import { MaskedNumberInput } from "./components/MaskedNumberInput"
 
 export default function Home() {
   return (
@@ -21,9 +22,10 @@ export default function Home() {
           </div>
           <div className="w-full md:w-1/2 h-[300px] md:h-auto relative">
             <Image
-              src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=600&w=800&auto="
+              src="/bannertop.png"
               alt="Painéis solares"
               fill
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
               priority
             />
@@ -298,10 +300,9 @@ export default function Home() {
                   className="w-full p-3 border border-gray-300 rounded-md"
                   required 
                 />
-                <input
-                  type="text"
+                <MaskedNumberInput
                   name="consumption"
-                  placeholder="Consumo médio mensal (kWh ou valor da fatura)"
+                  placeholder="Consumo médio mensal (R$)"
                   className="w-full p-3 border border-gray-300 rounded-md"
                   required
                 />

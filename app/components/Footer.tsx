@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <Image
-              src="https://upload.wikimedia.org/wikipedia/commons/4/46/Neoenergia_%28logomarca%29.svg"
+              src="/neoenergia-logo-png.png"
               alt="Logo Neoenergia"
               width={200}
               height={60}
