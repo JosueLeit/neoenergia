@@ -5,6 +5,7 @@ import { Footer } from "./components/Footer"
 import { EnergyCalculator } from "./components/EnergyCalculator"
 import { TestimonialsCarousel } from "./components/TestimonialsCarousel"
 import { ProjectGallery } from "./components/ProjectGallery"
+import { MaskedNumberInput } from "./components/MaskedNumberInput"
 
 export default function Home() {
   return (
@@ -24,9 +25,10 @@ export default function Home() {
           </div>
           <div className="w-full md:w-1/2 h-[300px] md:h-auto relative">
             <Image
-              src="/solar-panels.png"
+              src="/bannertop.png"
               alt="Painéis solares"
               fill
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
               priority
             />
@@ -314,10 +316,9 @@ export default function Home() {
                   className="w-full p-3 border border-gray-300 rounded-md"
                   required 
                 />
-                <input
-                  type="text"
+                <MaskedNumberInput
                   name="consumption"
-                  placeholder="Consumo médio mensal (kWh ou valor da fatura)"
+                  placeholder="Consumo médio mensal (R$)"
                   className="w-full p-3 border border-gray-300 rounded-md"
                   required
                 />
