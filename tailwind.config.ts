@@ -10,7 +10,31 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
+      },
       colors: {
+        ink: {
+          DEFAULT: "#06140c",
+          soft: "#0c1f14",
+        },
+        forest: {
+          DEFAULT: "#0a3b1d",
+          700: "#0f4a26",
+          300: "#4f7a5e",
+        },
+        paper: {
+          DEFAULT: "#f1eee2",
+          2: "#e7e2d1",
+          3: "#ddd6c0",
+        },
+        lime: {
+          DEFAULT: "#c9f23e",
+          deep: "#a6d122",
+        },
+        moss: "#9bb29f",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

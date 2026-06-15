@@ -6,11 +6,14 @@ export function WhatsAppButton() {
       href={`https://wa.me/${contactConfig.whatsapp.number}?text=${encodeURIComponent(contactConfig.whatsapp.message)}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:bg-[#128C7E] transition-colors z-50"
+      className="group fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full border border-lime/40 bg-ink px-4 py-3 text-paper shadow-[0_8px_30px_rgba(6,20,12,0.35)] transition-all hover:gap-3.5 hover:border-lime"
       aria-label="Fale conosco no WhatsApp"
     >
+      <span className="mono hidden text-[0.7rem] uppercase tracking-[0.14em] text-lime sm:inline">
+        WhatsApp
+      </span>
       <svg
-        className="w-6 h-6"
+        className="h-5 w-5 text-lime"
         fill="currentColor"
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"

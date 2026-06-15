@@ -1,437 +1,423 @@
 import Image from "next/image"
-import { Shield, Users, BarChart3, Percent, Search, PiggyBank, CheckCircle2, FileText, Building2, Zap } from "lucide-react"
+import {
+  Shield,
+  BarChart3,
+  Percent,
+  FileText,
+  Building2,
+  Zap,
+  ArrowRight,
+  ArrowUpRight,
+  Plus,
+} from "lucide-react"
+import { SiteNav } from "./components/SiteNav"
 import { WhatsAppButton } from "./components/WhatsAppButton"
 import { Footer } from "./components/Footer"
-import { EnergyCalculator } from "./components/EnergyCalculator"
-import { TestimonialsCarousel } from "./components/TestimonialsCarousel"
-import { ProjectGallery } from "./components/ProjectGallery"
-import { MaskedNumberInput } from "./components/MaskedNumberInput"
+import { LeadForm } from "./components/LeadForm"
+import { Reveal } from "./components/Reveal"
+
+const benefits = [
+  {
+    icon: BarChart3,
+    title: "Economia comprovada",
+    body: "Reduza até 35% dos custos contratando energia diretamente com fornecedores, a partir de uma análise personalizada do seu perfil de consumo.",
+  },
+  {
+    icon: Shield,
+    title: "Previsibilidade",
+    body: "Controle total sobre contratos de 3 a 5 anos. Melhor planejamento financeiro com preços travados a longo prazo.",
+  },
+  {
+    icon: FileText,
+    title: "Energia certificada",
+    body: "Proveniente de fontes renováveis com certificado I-REC. Melhore seus indicadores ESG e reduza emissões de gases de efeito estufa.",
+  },
+  {
+    icon: Percent,
+    title: "Desconto na TUSD",
+    body: "Aproveite incentivos fiscais e regulatórios do Mercado Livre, com descontos especiais para fontes incentivadas.",
+  },
+]
+
+const steps = [
+  ["Análise de viabilidade", "Avaliação técnica e econômica do caso, incluindo consumo e demanda."],
+  ["Escolha do modelo", "Definição entre Varejista (mais simples) ou Atacadista (mais controle)."],
+  ["Contratação", "Negociação e assinatura do contrato de energia, de 3 a 5 anos."],
+  ["Adequação técnica", "Implementação do sistema de medição e faturamento (SMF)."],
+  ["Habilitação", "Processo junto à CCEE, quando no modelo Atacadista."],
+  ["Migração", "Transição para o Mercado Livre com suporte especializado."],
+]
+
+const faqs = [
+  [
+    "Quais são os pré-requisitos para migrar?",
+    "É necessário estar conectado em média ou alta tensão, com consumo mensal mínimo de R$ 5.000, estar adimplente com a distribuidora e não estar em processo de recuperação judicial.",
+  ],
+  [
+    "Qual a diferença entre Varejista e Atacadista?",
+    "No modelo Varejista, uma comercializadora representa o cliente (mais simples). No Atacadista, o cliente se torna agente da CCEE — mais controle, porém mais burocracia.",
+  ],
+  [
+    "Quanto tempo leva o processo?",
+    "O processo completo pode levar alguns meses, incluindo viabilidade, adequações técnicas e processo na CCEE. É necessário aviso de 180 dias de antecedência para migração.",
+  ],
+]
+
+const ticker = ["ENERGIA LIVRE", "−35% NA CONTA", "CERTIFICADO I-REC", "CONTRATOS 3–5 ANOS", "SUPORTE DEDICADO", "ESG +"]
 
 export default function Home() {
   return (
     <>
-      <main className="min-h-screen bg-white">
-        {/* Hero Section */}
-        <section className="flex flex-col md:flex-row">
-          <div className="w-full md:w-1/2 bg-white p-8 md:p-16 flex flex-col justify-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-[#0A3B1D] leading-tight mb-6">
-              Reduza até 35% da sua conta de luz com energia livre e inteligente
-            </h1>
-            <p className="text-gray-700 mb-8">
-              A Neoenergia cuida de todo o processo para sua empresa economizar com segurança e previsibilidade no Mercado
-              Livre de Energia.
+      <SiteNav />
+
+      <main id="top" className="relative z-10">
+        {/* ============================ HERO ============================ */}
+        <section className="wrap grid grid-cols-1 items-center gap-12 py-16 md:grid-cols-12 md:py-24">
+          <div className="md:col-span-7">
+            <p className="eyebrow animate-rise text-forest-300" style={{ animationDelay: "0ms" }}>
+              <span className="text-forest">01</span> — Mercado Livre de Energia
             </p>
-            <WhatsAppButton />
-          </div>
-          <div className="w-full md:w-1/2 h-[300px] md:h-auto relative">
-            <Image
-              src="/bannertop.png"
-              alt="Painéis solares"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-              priority
-            />
-          </div>
-        </section>
+            <h1
+              className="display animate-rise mt-6 text-[2.7rem] text-forest sm:text-6xl md:text-[4.6rem]"
+              style={{ animationDelay: "90ms" }}
+            >
+              Sua empresa pode pagar{" "}
+              <span className="highlight-lime">até 35% menos</span> na conta de luz.
+            </h1>
+            <p
+              className="animate-rise mt-8 max-w-xl text-pretty text-lg text-forest/75"
+              style={{ animationDelay: "180ms" }}
+            >
+              Para contas acima de R$ 5.000/mês. A Neoenergia conduz todo o processo — do estudo de
+              viabilidade à contratação — com segurança regulatória, previsibilidade e energia limpa
+              certificada.
+            </p>
+            <div className="animate-rise mt-10 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "270ms" }}>
+              <a href="#contato" className="btn btn-ink justify-center">
+                Falar com um especialista <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href="#beneficios" className="btn btn-ghost justify-center">
+                Ver benefícios
+              </a>
+            </div>
 
-        {/* Target Audience Section */}
-        <section className="py-16 px-8 md:px-16 bg-gray-50">
-          <h2 className="text-3xl font-bold text-[#0A3B1D] mb-12 text-center">
-            Para quem é o Mercado Livre de Energia?
-          </h2>
-          <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <h3 className="text-xl font-bold text-[#0A3B1D] mb-4 flex items-center gap-2">
-                  <Building2 className="h-6 w-6" />
-                  Perfil Ideal
-                </h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Empresas com contas acima de R$ 5.000/mês</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Consumidores em média ou alta tensão</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <h3 className="text-xl font-bold text-[#0A3B1D] mb-4 flex items-center gap-2">
-                  <Zap className="h-6 w-6" />
-                  Objetivos
-                </h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Redução de custos operacionais</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Previsibilidade financeira</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Certificação de energia renovável (I-REC)</span>
-                  </li>
-                </ul>
-              </div>
+            {/* metering data strip */}
+            <div
+              className="animate-rise mt-14 grid grid-cols-3 gap-px overflow-hidden rounded-sm border border-[var(--line)] bg-[var(--line)]"
+              style={{ animationDelay: "360ms" }}
+            >
+              {[
+                ["35%", "redução máx."],
+                ["3–5", "anos contrato"],
+                ["93%", "satisfação"],
+              ].map(([n, l]) => (
+                <div key={l} className="bg-paper px-5 py-6">
+                  <div className="display text-4xl text-forest">{n}</div>
+                  <div className="eyebrow mt-2 text-forest-300">{l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* hero photograph */}
+          <div
+            className="animate-rise relative md:col-span-5"
+            style={{ animationDelay: "240ms" }}
+          >
+            <div className="relative h-[420px] w-full overflow-hidden rounded-sm border border-[var(--line-strong)] md:h-[520px]">
+              <Image
+                src="/hero-solar.webp"
+                alt="Vista aérea de telhado industrial coberto por painéis solares ao entardecer"
+                fill
+                priority
+                sizes="(min-width: 768px) 42vw, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
+              <span className="eyebrow absolute left-4 top-4 text-lime">usina solar / em operação</span>
+            </div>
+            {/* floating readout card */}
+            <div className="absolute -bottom-6 -left-6 hidden rounded-sm border border-[var(--line)] bg-paper p-5 shadow-[10px_10px_0_-3px_rgba(10,59,29,0.1)] sm:block">
+              <div className="eyebrow text-forest-300">economia estimada / mês</div>
+              <div className="display mt-1 text-3xl text-forest">R$ 45.000</div>
             </div>
           </div>
         </section>
 
-        {/* Benefits Section */}
-        <section className="py-16 px-8 md:px-16">
-          <h2 className="text-3xl font-bold text-[#0A3B1D] mb-12 text-center">
-            Benefícios Estratégicos do Mercado Livre
-          </h2>
-          <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="flex gap-6">
-                <div className="h-16 w-16 rounded-full bg-[#f0f7f0] flex items-center justify-center flex-shrink-0">
-                  <BarChart3 className="h-8 w-8 text-[#0A3B1D]" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-[#0A3B1D] mb-2">Economia comprovada</h3>
-                  <p className="text-gray-700">
-                    Reduza até 35% dos custos com energia contratando diretamente com os fornecedores.
-                    A Neoenergia oferece análise personalizada do seu perfil de consumo.
-                  </p>
-                </div>
+        {/* ============================ TICKER ============================ */}
+        <div className="relative z-10 border-y border-[var(--line-dark)] bg-ink py-4">
+          <div className="marquee-track">
+            {[0, 1].map((rep) => (
+              <div key={rep} className="flex shrink-0 items-center" aria-hidden={rep === 1}>
+                {ticker.map((t, i) => (
+                  <span key={`${rep}-${i}`} className="mono flex items-center text-sm uppercase tracking-[0.18em] text-paper">
+                    <span className="px-8">{t}</span>
+                    <span className="text-lime">◆</span>
+                  </span>
+                ))}
               </div>
+            ))}
+          </div>
+        </div>
 
-              <div className="flex gap-6">
-                <div className="h-16 w-16 rounded-full bg-[#f0f7f0] flex items-center justify-center flex-shrink-0">
-                  <Shield className="h-8 w-8 text-[#0A3B1D]" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-[#0A3B1D] mb-2">Previsibilidade e planejamento</h3>
-                  <p className="text-gray-700">
-                    Controle total sobre contratos personalizados e a energia contratada a longo prazo.
-                    Melhor organização e planejamento financeiro com contratos de 3 a 5 anos.
-                  </p>
-                </div>
-              </div>
+        {/* ============================ PÚBLICO-ALVO ============================ */}
+        <section id="publico-alvo" className="wrap py-24">
+          <SectionHead index="02" kicker="Para quem é" title="O Mercado Livre é para empresas que medem cada real." />
+          <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-[var(--line)] bg-[var(--line)] md:grid-cols-2">
+            <Reveal className="bg-paper p-10">
+              <Building2 className="h-7 w-7 text-forest" />
+              <h3 className="display mt-5 text-3xl text-forest">Perfil ideal</h3>
+              <ul className="mt-6 space-y-4">
+                <Bullet>Empresas com contas acima de R$ 5.000/mês</Bullet>
+                <Bullet>Consumidores em média ou alta tensão</Bullet>
+                <Bullet>Adimplentes com a distribuidora</Bullet>
+              </ul>
+            </Reveal>
+            <Reveal className="bg-paper p-10" delay={120}>
+              <Zap className="h-7 w-7 text-forest" />
+              <h3 className="display mt-5 text-3xl text-forest">Objetivos</h3>
+              <ul className="mt-6 space-y-4">
+                <Bullet>Redução de custos operacionais</Bullet>
+                <Bullet>Previsibilidade financeira</Bullet>
+                <Bullet>Certificação de energia renovável (I-REC)</Bullet>
+              </ul>
+            </Reveal>
+          </div>
+        </section>
 
-              <div className="flex gap-6">
-                <div className="h-16 w-16 rounded-full bg-[#f0f7f0] flex items-center justify-center flex-shrink-0">
-                  <FileText className="h-8 w-8 text-[#0A3B1D]" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-[#0A3B1D] mb-2">Energia limpa e certificada</h3>
-                  <p className="text-gray-700">
-                    Proveniente de energia renovável, certificado I-REC e melhore seus indicadores ESG.
-                    Contribua para um futuro mais sustentável e redução de gases de efeito estufa.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-6">
-                <div className="h-16 w-16 rounded-full bg-[#f0f7f0] flex items-center justify-center flex-shrink-0">
-                  <Percent className="h-8 w-8 text-[#0A3B1D]" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-[#0A3B1D] mb-2">Descontos na tarifa TUSD</h3>
-                  <p className="text-gray-700">
-                    Aproveite incentivos fiscais e regulatórios disponíveis no Mercado Livre.
-                    Descontos especiais para energias alternativas e incentivadas.
-                  </p>
-                </div>
-              </div>
+        {/* ============================ BENEFÍCIOS ============================ */}
+        <section id="beneficios" className="bg-paper-2/60">
+          <div className="wrap py-24">
+            <SectionHead index="03" kicker="Benefícios" title="Vantagens estratégicas, não promessas." />
+            <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {benefits.map((b, i) => (
+                <Reveal key={b.title} as="article" delay={i * 90}>
+                  <article className="card-edit flex h-full flex-col gap-5 p-9">
+                    <div className="flex items-start justify-between">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-forest text-lime">
+                        <b.icon className="h-6 w-6" />
+                      </div>
+                      <span className="index">0{i + 1}</span>
+                    </div>
+                    <h3 className="display text-2xl text-forest">{b.title}</h3>
+                    <p className="text-pretty text-forest/70">{b.body}</p>
+                  </article>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Process Section */}
-        <section className="py-16 px-8 md:px-16 bg-gray-50">
-          <h2 className="text-3xl font-bold text-[#0A3B1D] mb-12 text-center">
-            Como funciona o processo de migração?
-          </h2>
-          <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-full bg-[#0A3B1D] text-white flex items-center justify-center flex-shrink-0">
-                    1
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0A3B1D]">Análise de viabilidade</h3>
-                    <p className="text-gray-700">Avaliação técnica e econômica do seu caso, incluindo análise de consumo e demanda</p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-full bg-[#0A3B1D] text-white flex items-center justify-center flex-shrink-0">
-                    2
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0A3B1D]">Escolha do modelo</h3>
-                    <p className="text-gray-700">Definição entre modelo Varejista (mais simples) ou Atacadista (mais controle)</p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-full bg-[#0A3B1D] text-white flex items-center justify-center flex-shrink-0">
-                    3
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0A3B1D]">Contratação</h3>
-                    <p className="text-gray-700">Negociação e assinatura do contrato de energia (3 a 5 anos)</p>
-                  </div>
-                </div>
-              </div>
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-full bg-[#0A3B1D] text-white flex items-center justify-center flex-shrink-0">
-                    4
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0A3B1D]">Adequação técnica</h3>
-                    <p className="text-gray-700">Implementação do sistema de medição e faturamento (SMF)</p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-full bg-[#0A3B1D] text-white flex items-center justify-center flex-shrink-0">
-                    5
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0A3B1D]">Habilitação</h3>
-                    <p className="text-gray-700">Processo junto à CCEE (se modelo Atacadista)</p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-full bg-[#0A3B1D] text-white flex items-center justify-center flex-shrink-0">
-                    6
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-[#0A3B1D]">Migração</h3>
-                    <p className="text-gray-700">Transição para o Mercado Livre com suporte especializado</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+        {/* ============================ BANNER TRANSMISSÃO ============================ */}
+        <section className="relative z-10 h-[58vh] min-h-[400px] w-full overflow-hidden">
+          <Image
+            src="/transmissao.webp"
+            alt="Torre de transmissão entre colinas verdes ao amanhecer"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-transparent" />
+          <div className="wrap relative flex h-full flex-col justify-end pb-14">
+            <p className="eyebrow text-lime">Infraestrutura</p>
+            <h2 className="display mt-4 max-w-2xl text-4xl text-paper md:text-6xl">
+              Da geração à sua fábrica, uma só companhia.
+            </h2>
+            <p className="mono mt-5 text-sm uppercase tracking-[0.18em] text-paper/80">
+              Geração · Transmissão · Distribuição · Comercialização
+            </p>
           </div>
         </section>
 
-        {/* Models Section */}
-        <section className="py-16 px-8 md:px-16">
-          <h2 className="text-3xl font-bold text-[#0A3B1D] mb-12 text-center">
-            Modelos de Participação
-          </h2>
-          <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <h3 className="text-xl font-bold text-[#0A3B1D] mb-4">Modelo Varejista</h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Representação pela comercializadora</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Processo mais simples</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Sem necessidade de adesão à CCEE</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Pagamento apenas da energia consumida</span>
-                  </li>
+        {/* ============================ PROCESSO ============================ */}
+        <section id="processo" className="wrap py-24">
+          <SectionHead index="04" kicker="Processo" title="Seis etapas, conduzidas de ponta a ponta." />
+          <div className="mt-16 border-t border-[var(--line)]">
+            {steps.map(([title, body], i) => (
+              <Reveal key={title} delay={i * 60}>
+                <div className="group grid grid-cols-1 items-baseline gap-4 border-b border-[var(--line)] py-7 transition-colors hover:bg-paper-2/50 md:grid-cols-12">
+                  <div className="mono col-span-1 text-2xl text-forest-300 md:col-span-2">
+                    0{i + 1}
+                  </div>
+                  <h3 className="col-span-1 text-xl font-medium text-forest md:col-span-4">{title}</h3>
+                  <p className="col-span-1 text-forest/70 md:col-span-6">{body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* ============================ MODELOS ============================ */}
+        <section id="modelos" className="wrap py-24">
+          <SectionHead index="05" kicker="Modelos" title="Dois caminhos. Você escolhe o controle." />
+          <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Reveal>
+              <div className="card-edit h-full p-10">
+                <span className="eyebrow text-forest-300">opção A</span>
+                <h3 className="display mt-3 text-4xl text-forest">Varejista</h3>
+                <p className="mt-3 text-forest/70">Representação pela comercializadora. O caminho mais direto.</p>
+                <ul className="mt-8 space-y-4">
+                  <Bullet>Processo mais simples</Bullet>
+                  <Bullet>Sem necessidade de adesão à CCEE</Bullet>
+                  <Bullet>Pagamento apenas da energia consumida</Bullet>
                 </ul>
               </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <h3 className="text-xl font-bold text-[#0A3B1D] mb-4">Modelo Atacadista</h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Adesão direta à CCEE</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Maior controle sobre contratos</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Participação na liquidação financeira</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Contratação de volume fixo de energia</span>
-                  </li>
+            </Reveal>
+            <Reveal delay={120}>
+              <div className="h-full rounded-sm border border-lime/30 bg-ink p-10 text-paper">
+                <span className="eyebrow text-lime">opção B</span>
+                <h3 className="display mt-3 text-4xl text-paper">Atacadista</h3>
+                <p className="mt-3 text-moss">Adesão direta à CCEE. Máximo controle sobre seus contratos.</p>
+                <ul className="mt-8 space-y-4">
+                  <BulletDark>Maior controle sobre contratos</BulletDark>
+                  <BulletDark>Participação na liquidação financeira</BulletDark>
+                  <BulletDark>Contratação de volume fixo de energia</BulletDark>
                 </ul>
               </div>
-            </div>
+            </Reveal>
           </div>
-        </section>
 
-        {/* Energy Calculator Section */}
-        <section className="py-16 px-8 md:px-16 bg-gray-50">
-          <div className="max-w-4xl mx-auto">
-            <EnergyCalculator />
-          </div>
-        </section>
-
-        {/* Project Gallery Section */}
-        <ProjectGallery />
-
-        {/* Testimonials Section */}
-        <TestimonialsCarousel />
-
-        {/* Form Section */}
-        <section className="py-16 px-8 md:px-16 bg-gray-50">
-          <h2 className="text-3xl font-bold text-[#0A3B1D] mb-12 text-center">
-            Fale com nossos especialistas
-          </h2>
-
-          <div className="max-w-2xl mx-auto">
-            <form action="/api/leads" method="POST" className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-4">
-                <input 
-                  type="text" 
-                  name="name"
-                  placeholder="Nome" 
-                  className="w-full p-3 border border-gray-300 rounded-md"
-                  required 
-                />
-                <input 
-                  type="email" 
-                  name="email"
-                  placeholder="E-mail" 
-                  className="w-full p-3 border border-gray-300 rounded-md"
-                  required 
-                />
-                <input 
-                  type="tel" 
-                  name="phone"
-                  placeholder="Telefone" 
-                  className="w-full p-3 border border-gray-300 rounded-md"
-                  required 
-                />
-                <input 
-                  type="text" 
-                  name="company"
-                  placeholder="Nome da empresa" 
-                  className="w-full p-3 border border-gray-300 rounded-md"
-                  required 
-                />
-                <MaskedNumberInput
-                  name="consumption"
-                  placeholder="Consumo médio mensal (R$)"
-                  className="w-full p-3 border border-gray-300 rounded-md"
-                  required
-                />
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <input 
-                    type="checkbox" 
-                    id="terms" 
-                    name="terms"
-                    className="h-5 w-5 rounded"
-                    required 
-                  />
-                  <label htmlFor="terms" className="text-gray-700">
-                    Estou de acordo com os termos e a política de privacidade
-                  </label>
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-[#0A3B1D] text-white py-3 px-6 rounded-md hover:bg-[#082a15] transition-colors"
-                >
-                  Enviar
-                </button>
-                <div className="flex justify-between mt-4">
-                  <div className="flex items-center gap-2">
-                    <Shield className="h-5 w-5 text-[#0A3B1D]" />
-                    <span className="text-gray-700 text-sm">Dados protegidos</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Users className="h-5 w-5 text-[#0A3B1D]" />
-                    <span className="text-gray-700 text-sm">Suporte dedicado</span>
-                  </div>
-                </div>
-              </div>
-            </form>
-          </div>
-        </section>
-
-        {/* Neoenergia Diferentials */}
-        <section className="py-16 px-8 md:px-16 bg-gray-50">
-          <h2 className="text-3xl font-bold text-[#0A3B1D] mb-12 text-center">
-            Por que escolher a Neoenergia?
-          </h2>
-          <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <h3 className="text-xl font-bold text-[#0A3B1D] mb-4">Grupo Forte e Completo</h3>
-                <p className="text-gray-700 mb-4">
-                  Atuamos em todo o segmento de energia: Geração {'>'} Transmissão {'>'} Distribuição {'>'} Comercialização
+          {/* diferenciais inline */}
+          <Reveal className="mt-6">
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-[var(--line)] bg-[var(--line)] md:grid-cols-2">
+              <div className="bg-paper p-10">
+                <h3 className="display text-2xl text-forest">Grupo forte e completo</h3>
+                <p className="mt-3 text-forest/70">
+                  Atuamos em todo o segmento: Geração → Transmissão → Distribuição → Comercialização.
                 </p>
-                <div className="flex items-center gap-2 text-[#0A3B1D]">
+                <div className="mt-5 flex items-center gap-2 text-forest">
                   <Shield className="h-5 w-5" />
-                  <span className="font-medium">93% de satisfação dos clientes</span>
+                  <span className="mono text-sm">93% DE SATISFAÇÃO DOS CLIENTES</span>
                 </div>
               </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <h3 className="text-xl font-bold text-[#0A3B1D] mb-4">Suporte Especializado</h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Monitoramento diário dos dados de medição</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Estimativa mensal de economia</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Informativos semanais do mercado</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-[#0A3B1D] mt-0.5" />
-                    <span>Planejamento energético personalizado</span>
-                  </li>
+              <div className="bg-paper p-10">
+                <h3 className="display text-2xl text-forest">Suporte especializado</h3>
+                <ul className="mt-4 space-y-3">
+                  <Bullet>Monitoramento diário dos dados de medição</Bullet>
+                  <Bullet>Estimativa mensal de economia</Bullet>
+                  <Bullet>Planejamento energético personalizado</Bullet>
                 </ul>
               </div>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ============================ FORM / CONTATO ============================ */}
+        <section id="contato" className="relative z-10 overflow-hidden bg-ink">
+          <Image
+            src="/malha-dark.webp"
+            alt=""
+            aria-hidden
+            fill
+            sizes="100vw"
+            className="object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/80 to-ink" />
+          <div className="wrap relative grid grid-cols-1 gap-16 py-24 lg:grid-cols-2">
+            <div>
+              <p className="eyebrow text-lime">Fale com um especialista</p>
+              <h2 className="display mt-6 text-5xl text-paper md:text-6xl">
+                Receba um estudo de viabilidade sem custo.
+              </h2>
+              <p className="mt-6 max-w-md text-pretty text-moss">
+                Preencha os dados e nossa equipe retorna em até 1 dia útil com uma estimativa de
+                economia para o seu perfil de consumo.
+              </p>
+
+              <div className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-sm border border-[var(--line-dark)] bg-[var(--line-dark)]">
+                {[
+                  ["500+", "empresas migradas"],
+                  ["R$ 50M+", "economia gerada"],
+                  ["98%", "satisfação"],
+                ].map(([n, l]) => (
+                  <div key={l} className="bg-ink px-4 py-6">
+                    <div className="display text-3xl text-lime">{n}</div>
+                    <div className="eyebrow mt-2 text-moss">{l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-sm border border-[var(--line-dark)] bg-ink-soft p-8 md:p-10">
+              <LeadForm />
             </div>
           </div>
         </section>
 
-        {/* FAQ Section */}
-        <section className="py-16 px-8 md:px-16">
-          <h2 className="text-3xl font-bold text-[#0A3B1D] mb-12 text-center">
-            Dúvidas Frequentes
-          </h2>
-          <div className="max-w-3xl mx-auto space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-xl font-bold text-[#0A3B1D] mb-3">Quais são os pré-requisitos para migrar?</h3>
-              <p className="text-gray-700">
-                É necessário estar conectado em média ou alta tensão, com consumo mensal mínimo de R$ 5.000, 
-                estar adimplente com a distribuidora e não estar em processo de recuperação judicial.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-xl font-bold text-[#0A3B1D] mb-3">Qual a diferença entre modelo Varejista e Atacadista?</h3>
-              <p className="text-gray-700">
-                No modelo Varejista, uma comercializadora representa o cliente (mais simples). No Atacadista, 
-                o cliente se torna agente da CCEE (mais controle, mas mais burocracia).
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-xl font-bold text-[#0A3B1D] mb-3">Quanto tempo leva o processo de migração?</h3>
-              <p className="text-gray-700">
-                O processo completo pode levar alguns meses, incluindo análise de viabilidade, adequações técnicas 
-                e processo junto à CCEE. É necessário aviso com 180 dias de antecedência para migração.
-              </p>
-            </div>
+        {/* ============================ FAQ ============================ */}
+        <section id="duvidas" className="wrap py-24">
+          <SectionHead index="06" kicker="Dúvidas frequentes" title="O que as empresas perguntam antes de migrar." />
+          <div className="mt-14 border-t border-[var(--line)]">
+            {faqs.map(([q, a], i) => (
+              <details key={i} className="group border-b border-[var(--line)] py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
+                  <span className="flex items-baseline gap-4">
+                    <span className="mono text-sm text-forest-300">0{i + 1}</span>
+                    <span className="text-xl font-medium text-forest">{q}</span>
+                  </span>
+                  <Plus className="h-5 w-5 shrink-0 text-forest transition-transform duration-300 group-open:rotate-45" />
+                </summary>
+                <p className="mt-4 max-w-2xl pl-9 text-pretty text-forest/70">{a}</p>
+              </details>
+            ))}
           </div>
+
+          <Reveal className="mt-16">
+            <a
+              href="#contato"
+              className="group relative flex items-center justify-between overflow-hidden rounded-sm p-8 text-paper md:p-12"
+            >
+              <Image
+                src="/paisagem-torres.webp"
+                alt=""
+                aria-hidden
+                fill
+                sizes="(min-width: 1200px) 1120px, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/30" />
+              <span className="relative display text-3xl md:text-5xl">Pronto para reduzir sua conta?</span>
+              <ArrowUpRight className="relative h-8 w-8 shrink-0 text-lime transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </a>
+          </Reveal>
         </section>
       </main>
+
       <Footer />
+      <WhatsAppButton />
     </>
   )
 }
 
+/* ---------- small presentational helpers ---------- */
+
+function SectionHead({ index, kicker, title }: { index: string; kicker: string; title: string }) {
+  return (
+    <Reveal>
+      <div className="max-w-3xl">
+        <p className="eyebrow text-forest-300">
+          <span className="text-forest">{index}</span> — {kicker}
+        </p>
+        <h2 className="display mt-5 text-4xl text-forest md:text-5xl">{title}</h2>
+      </div>
+    </Reveal>
+  )
+}
+
+function Bullet({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="flex items-start gap-3 text-forest/80">
+      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime-deep" />
+      <span>{children}</span>
+    </li>
+  )
+}
+
+function BulletDark({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="flex items-start gap-3 text-paper/85">
+      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
+      <span>{children}</span>
+    </li>
+  )
+}
